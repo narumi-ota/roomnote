@@ -1,0 +1,162 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.l-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.l-header {
+    background-color: $color-white;
+    border-bottom: 1px solid $color-gray-200;
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: $header-height;
+        max-width: $content-max-width;
+        margin: 0 auto;
+        padding: 0 1rem;
+
+        @include mq(sm) {
+            padding: 0 1.5rem;
+        }
+    }
+
+    &__logo {
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: $color-gray-900;
+    }
+
+    &__nav {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.875rem;
+
+        form {
+            display: inline;
+        }
+    }
+}
+
+.l-main {
+    width: 100%;
+    max-width: $content-max-width;
+    flex: 1;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+
+    @include mq(sm) {
+        padding: 2rem 1.5rem;
+    }
+}
+
+.l-footer {
+    padding: 1.5rem 0;
+    background-color: $color-white;
+    border-top: 1px solid $color-gray-200;
+
+    &__inner {
+        max-width: $content-max-width;
+        margin: 0 auto;
+        padding: 0 1rem;
+        font-size: 0.875rem;
+        color: $color-gray-500;
+        text-align: center;
+
+        @include mq(sm) {
+            padding: 0 1.5rem;
+        }
+    }
+}
+
+.c-nav-link {
+    font-weight: 500;
+    color: $color-gray-600;
+
+    &:hover {
+        color: $color-gray-900;
+    }
+}
+
+.c-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border-radius: $radius-lg;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+
+    &--primary {
+        padding: 0.5rem 1rem;
+        color: $color-white;
+        background-color: $color-main;
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+
+    &--submit {
+        width: 100%;
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+        color: $color-white;
+        background-color: $color-indigo-600;
+        box-shadow: $shadow-sm;
+
+        &:hover {
+            background-color: $color-indigo-500;
+        }
+
+        &:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px $color-white, 0 0 0 4px $color-indigo-500;
+        }
+    }
+
+    &--main {
+        width: 100%;
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+        color: $color-white;
+        background-color: $color-main;
+        box-shadow: $shadow-sm;
+
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+
+    &--dark {
+        width: 100%;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: $color-white;
+        background-color: $color-gray-900;
+        border-radius: $radius-md;
+
+        &:hover {
+            background-color: $color-gray-700;
+        }
+    }
+}
+
+.c-alert {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    border-radius: $radius-lg;
+
+    &--success {
+        color: $color-green-800;
+        background-color: $color-green-50;
+        border: 1px solid $color-green-200;
+    }
+}

@@ -1,0 +1,24 @@
+@use '../abstracts/variables' as *;
+
+.p-auth {
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto;
+
+    &__header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    &__title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $color-gray-900;
+    }
+
+    &__lead {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: $color-gray-500;
+    }
+}

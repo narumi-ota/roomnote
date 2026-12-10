@@ -1,0 +1,73 @@
+// Roomnote database schema
+// Source: https://dbdiagram.io/d/6a95fee5aed2f4f6be77a1c9
+
+Table users {
+  id integer [primary key]
+  name varchar
+  email varchar
+  email_verified_at timestamp
+  is_admin integer
+  remember_token varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table product_categories {
+  id integer [primary key]
+  code varchar
+  name varchar
+}
+
+Table products {
+  id integer [primary key]
+  name varchar
+  product_category_id int
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table tag_categories {
+  id integer [primary key]
+  code varchar
+  name varchar
+}
+
+Table tags {
+  id integer [primary key]
+  code varchar
+  name varchar
+  tag_category_id int
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table product_tags {
+  product_id int
+  tag_id int
+}
+
+Table user_products {
+  user_id int
+  product_id int
+}
+
+Table user_tags {
+  user_id int
+  tag_id int
+}
+
+Table user_product_categories {
+  user_id int
+  product_category_id int
+}
+
+Ref: products.product_category_id > product_categories.id
+Ref: tags.tag_category_id > tag_categories.id
+Ref: product_tags.product_id > products.id
+Ref: product_tags.tag_id > tags.id
+Ref: user_products.user_id > users.id
+Ref: user_products.product_id > products.id
+Ref: user_tags.user_id > users.id
+Ref: user_tags.tag_id > tags.id
+Ref: user_product_categories.user_id > users.id
+Ref: user_product_categories.product_category_id > product_categories.id
