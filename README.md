@@ -165,10 +165,6 @@ erDiagram
 | Backend | PHP / Laravel |
 | Frontend | JavaScript / Vue.js / Sass |
 | Database | MySQL |
-| Development Environment | macOS / Local Development Environment |
-| Version Control | Git / GitHub |
-
-※ バージョン情報は実際の開発環境に合わせて追記予定。
 
 ---
 
